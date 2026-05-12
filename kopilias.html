@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kopilias | Kopi Artisan Untuk Jiwa Hipster</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@300;400;600;700&display=swap');
+    
+    :root {
+      --coffee-dark: #2C1A1D;
+      --burnt-orange: #C06014;
+      --cream: #F3E9DC;
+      --retro-teal: #2A6F73;
+      --paper: #EAE0D5;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--paper);
+      color: var(--coffee-dark);
+      line-height: 1.6;
+      background-image: url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noise"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100" height="100" filter="url(%23noise)" opacity="0.05"/%3E%3C/svg%3E');
+    }
+    
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(243, 233, 220, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--coffee-dark);
+      z-index: 1000;
+      padding: 16px 0;
+    }
+    
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--coffee-dark);
+      letter-spacing: -1px;
+    }
+    
+    .logo span {
+      color: var(--burnt-orange);
+    }
+    
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--coffee-dark);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: var(--burnt-orange);
+    }
+    
+    .mobile-toggle {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      background: linear-gradient(135deg, var(--cream) 0%, var(--paper) 100%);
+      border-bottom: 8px solid var(--coffee-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      right: -50px;
+      width: 300px;
+      height: 300px;
+      background: var(--burnt-orange);
+      border-radius: 50%;
+      opacity: 0.1;
+      z-index: 0;
+    }
+    
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero h1 {
+      font-size: 64px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    
+    .hero h1 span {
+      color: var(--burnt-orange);
+      display: block;
+    }
+    
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 32px;
+      max-width: 500px;
+    }
+    
+    .hero-badge {
+      display: inline-block;
+      background: var(--coffee-dark);
+      color: var(--cream);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      transform: rotate(-2deg);
+    }
+    
+    .btn {
+      display: inline-block;
+      background: var(--burnt-orange);
+      color: white;
+      padding: 18px 36px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: 3px solid var(--coffee-dark);
+      box-shadow: 6px 6px 0 var(--coffee-dark);
+      transition: all 0.2s;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    
+    .btn:hover {
+      transform: translate(3px, 3px);
+      box-shadow: 3px 3px 0 var(--coffee-dark);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: var(--coffee-dark);
+      margin-left: 16px;
+    }
+    
+    .hero-img {
+      position: relative;
+    }
+    
+    .hero-img img {
+      width: 100%;
+      border: 8px solid var(--coffee-dark);
+      transform: rotate(2deg);
+      box-shadow: 12px 12px 0 rgba(44, 26, 29, 0.2);
+    }
+    
+    /* USP SECTION */
+    .usp {
+      padding: 100px 0;
+      background: var(--coffee-dark);
+      color: var(--cream);
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    
+    .section-subtitle {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 60px;
+      opacity: 0.8;
+    }
+    
+    .usp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+    
+    .usp-card {
+      background: var(--cream);
+      color: var(--coffee-dark);
+      padding: 40px 32px;
+      border: 4px solid var(--burnt-orange);
+      text-align: center;
+      transform: rotate(-1deg);
+      transition: transform 0.3s;
+    }
+    
+    .usp-card:nth-child(2) {
+      transform: rotate(1deg);
+    }
+    
+    .usp-card:hover {
+      transform: rotate(0) scale(1.03);
+    }
+    
+    .usp-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    
+    .usp-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: var(--burnt-orange);
+    }
+    
+    /* MENU */
+    .menu {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+    
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    
+    .menu-item {
+      background: white;
+      border: 3px solid var(--coffee-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .menu-item::before {
+      content: 'BESTSELLER';
+      position: absolute;
+      top: 16px;
+      right: -40px;
+      background: var(--burnt-orange);
+      color: white;
+      padding: 4px 40px;
+      font-size: 12px;
+      font-weight: 700;
+      transform: rotate(45deg);
+      z-index: 2;
+    }
+    
+    .menu-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      filter: sepia(0.2);
+      border-bottom: 3px solid var(--coffee-dark);
+    }
+    
+    .menu-content {
+      padding: 24px;
+    }
+    
+    .menu-content h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+    
+    .menu-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--burnt-orange);
+      margin: 12px 0;
+    }
+    
+    /* TESTIMONIAL */
+    .testimonial {
+      padding: 100px 0;
+      background: var(--retro-teal);
+      color: var(--cream);
+    }
+    
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+    
+    .testimonial-card {
+      background: rgba(243, 233, 220, 0.1);
+      padding: 32px;
+      border-left: 6px solid var(--burnt-orange);
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+    
+    .testimonial-author {
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    
+    /* OFFER */
+    .offer {
+      padding: 80px 0;
+      background: var(--burnt-orange);
+      color: white;
+      text-align: center;
+      border-top: 8px solid var(--coffee-dark);
+      border-bottom: 8px solid var(--coffee-dark);
+    }
+    
+    .offer h2 {
+      font-size: 56px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+    
+    .offer p {
+      font-size: 20px;
+      margin-bottom: 32px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .btn-light {
+      background: var(--cream);
+      color: var(--coffee-dark);
+    }
+    
+    /* FOOTER */
+    footer {
+      background: var(--coffee-dark);
+      color: var(--cream);
+      padding: 60px 0 30px;
+      text-align: center;
+    }
+    
+    .footer-logo {
+      font-size: 36px;
+      margin-bottom: 24px;
+    }
+    
+    /* POPUP */
+    .popup {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--cream);
+      border: 4px solid var(--coffee-dark);
+      padding: 24px;
+      max-width: 320px;
+      box-shadow: 8px 8px 0 var(--coffee-dark);
+      transform: translateX(400px);
+      transition: transform 0.5s ease;
+      z-index: 2000;
+    }
+    
+    .popup.show {
+      transform: translateX(0);
+    }
+    
+    .popup h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    
+    .popup-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+    
+    /* STICKY CTA */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--coffee-dark);
+      padding: 16px;
+      text-align: center;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+      z-index: 999;
+    }
+    
+    .sticky-cta.show {
+      transform: translateY(0);
+    }
+    
+    /* RESPONSIVE */
+    @media (max-width: 968px) {
+      .hero-grid, .usp-grid, .menu-grid, .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .hero h1 {
+        font-size: 48px;
+      }
+      
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--cream);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 3px solid var(--coffee-dark);
+      }
+      
+      .nav-links.active {
+        display: flex;
+      }
+      
+      .mobile-toggle {
+        display: block;
+      }
+      
+      .btn-secondary {
+        margin-left: 0;
+        margin-top: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <div class="container nav-content">
+      <div class="logo">Kopi<span>lias</span></div>
+      <div class="mobile-toggle" id="mobileToggle">☰</div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#kenapa">Kenapa Kami</a>
+        <a href="#menu">Menu</a>
+        <a href="#offer">Promo</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">100% Biji Kopi Gred Premium</div>
+        <h1>Kopi Yang Buat <span>Jiwa Kau Hidup</span></h1>
+        <p>Dah penat dengan kopi cair takde rasa? Kopilias panggang biji kopi artisan setiap hari. Pekat, aroma gila, dan story dalam setiap teguk. Ini bukan sekadar kopi. Ini ritual.</p>
+        <a href="#offer" class="btn">Rasa Sekarang - 20% OFF</a>
+        <a href="#menu" class="btn btn-secondary">Tengok Menu</a>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1498804103079-a3d1b6127c2d?q=80&w=1200&auto=format&fit=crop" alt="Kopi Artisan Kopilias">
+      </div>
+    </div>
+  </section>
+
+  <!-- USP -->
+  <section class="usp" id="kenapa">
+    <div class="container">
+      <h2 class="section-title">Kenapa Kopilias Lain?</h2>
+      <p class="section-subtitle">Kami tak jual kopi. Kami jual pengalaman yang buat kau nak repeat setiap pagi.</p>
+      <div class="usp-grid">
+        <div class="usp-card">
+          <div class="usp-icon">🔥</div>
+          <h3>Panggang Fresh Setiap Hari</h3>
+          <p>Biji kopi kami sampai, kami terus panggang. Takde stock lama. Bau dia sampai boleh buat jiran ketuk pintu.</p>
+        </div>
+        <div class="usp-card">
+          <div class="usp-icon">🎸</div>
+          <h3>Vibe Hipster, Rasa Legend</h3>
+          <p>Dari playlist vinyl sampai latte art, semua kami buat dengan jiwa. Instagram-worthy, tapi rasa tetap nombor satu.</p>
+        </div>
+        <div class="usp-card">
+          <div class="usp-icon">🌱</div>
+          <h3>Direct Dari Petani Lokal</h3>
+          <p>Kami bayar harga adil kat petani Sabah & Pahang. Kau minum sedap, diorang hidup senang. Win-win.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <h2 class="section-title">Menu Wajib Try</h2>
+      <p class="section-subtitle">Ni 3 menu yang buat customer kami repeat sampai jadi member</p>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop" alt="Kopilias Signature">
+          <div class="menu-content">
+            <h3>Kopilias Signature</h3>
+            <p>Espresso double shot + susu segar + gula melaka. Creamy, pekat, ada kick. Original sejak 2018.</p>
+            <div class="menu-price">RM 12.90</div>
+            <a href="#offer" class="btn">Order Sekarang</a>
+          </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?q=80&w=800&auto=format&fit=crop" alt="Cold Brew Retro">
+          <div class="menu-content">
+            <h3>Cold Brew Retro</h3>
+            <p>Steep 18 jam dalam balang kaca vintage. Smooth gila, kurang asid, caffeine dia boleh buat kau coding sampai subuh.</p>
+            <div class="menu-price">RM 14.90</div>
+            <a href="#offer" class="btn">Order Sekarang</a>
+          </div>
+        <div class="menu-item">
+          <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=800&auto=format&fit=crop" alt="V60 Pour Over">
+          <div class="menu-content">
+            <h3>V60 Pour Over</h3>
+            <p>Single origin dari Ranau. Barista kami brew depan kau. Floral, fruity, clean. Untuk jiwa yang nak rasa detail.</p>
+            <div class="menu-price">RM 16.90</div>
+            <a href="#offer" class="btn">Order Sekarang</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial">
+    <div class="container">
+      <h2 class="section-title">Apa Kata Geng Kopi</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Dulu aku team 3-in-1. Lepas try Kopilias Signature, terus insaf. Sekarang setiap pagi wajib singgah. Barista pun layan macam kawan lama."</p>
+          <p class="testimonial-author">— Amir, Graphic Designer</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Cold Brew dia lain macam. Tak pahit, tak muak. Aku order catering untuk office meeting, semua bos puji. Nampak class gitu."</p>
+          <p class="testimonial-author">— Sarah, Project Manager</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section class="offer" id="offer">
+    <div class="container">
+      <h2>First Time? Amik 20% OFF</h2>
+      <p>Sebab kami yakin lepas teguk pertama, kau akan repeat. Guna kod <strong>HIPSTER20</strong> masa checkout. Untuk 50 customer pertama je minggu ni.</p>
+      <a href="https://wa.me/60123456789?text=Nak%20order%20Kopilias%20promo%20HIPSTER20" class="btn btn-light">WhatsApp Order Sekarang</a>
+      <p style="margin-top: 16px; font-size: 14px; opacity: 0.9;">*Promo tamat 18 Mei 2026. Terhad 1 redemption setiap customer.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="logo footer-logo">Kopi<span>lias</span></div>
+      <p>Kopi Artisan Untuk Jiwa Yang Tak Biasa-Biasa</p>
+      <p style="margin-top: 24px; opacity: 0.7;">© 2026 Kopilias. Dibru dengan ♥ di Shah Alam</p>
+    </div>
+  </footer>
+
+  <!-- STICKY CTA -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="#offer" class="btn btn-light">Claim 20% OFF Sekarang →</a>
+  </div>
+
+  <!-- POPUP -->
+  <div class="popup" id="popup">
+    <span class="popup-close" id="popupClose">×</span>
+    <h4>Psst... Nak Free Upgrade?</h4>
+    <p>Order 2 cup hari ni, kami belanja extra shot espresso. Tunjuk popup ni kat barista.</p>
+    <a href="#offer" class="btn" style="padding: 12px 24px; font-size: 14px; margin-top: 12px;">Okay, Nak!</a>
+  </div>
+
+  <script>
+    // Mobile Menu Toggle
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    mobileToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    
+    // Close mobile menu bila click link
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+    
+    // Sticky CTA muncul bila scroll 400px
+    const stickyCta = document.getElementById('stickyCta');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        stickyCta.classList.add('show');
+      } else {
+        stickyCta.classList.remove('show');
+      }
+    });
+    
+    // Popup muncul lepas 8 saat
+    const popup = document.getElementById('popup');
+    const popupClose = document.getElementById('popupClose');
+    
+    setTimeout(() => {
+      popup.classList.add('show');
+    }, 8000);
+    
+    popupClose.addEventListener('click', () => {
+      popup.classList.remove('show');
+    });
+    
+    // Smooth scroll untuk anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+    
+    // Simple form tracking - console log je untuk demo
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        if (this.href.includes('wa.me')) {
+          console.log('WhatsApp CTA clicked - Track conversion');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
